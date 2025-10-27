@@ -110,13 +110,57 @@ class TaxiTicket extends Ticket implements Operational {
         System.out.println("Start Location  : " + startLocation);
         System.out.println("Destination     : " + destination);
         System.out.println("Final Price     : " + calculateFinalPrice());
-        System.out.println("traintiket     : " + ...);
-
     }
 }
 
 /**
- * Main class for running the TaxiTicket program.
+ * Represents a Train Ticket that extends Ticket and implements Operational.
+ */
+class TrainTicket extends Ticket implements Operational {
+    private static final double SERVICE_FEE = 0.05; // 5% service charge
+
+    /**
+     * Constructs a TrainTicket using TicketInfo parameter object.
+     * @param info TicketInfo object containing ticket details
+     */
+    public TrainTicket(TicketInfo info) {
+        super(info.passengerName, info.startLocation, info.destination, info.price);
+    }
+
+    @Override
+    public void checkStatus() {
+        System.out.println("Train is scheduled and on time.");
+    }
+
+    @Override
+    public void displayEstimatedDuration() {
+        System.out.println("Estimated duration: 2 hours 30 minutes.");
+    }
+
+    @Override
+    public void displayRoute() {
+        System.out.println("Route: " + startLocation + " to " + destination);
+    }
+
+    /**
+     * Calculates final price including service fee.
+     * @return final ticket price after service fee
+     */
+    public double calculateFinalPrice() {
+        return price + (price * SERVICE_FEE);
+    }
+
+    @Override
+    public void displayInfo() {
+        System.out.println("Passenger Name : " + passengerName);
+        System.out.println("Start Location  : " + startLocation);
+        System.out.println("Destination     : " + destination);
+        System.out.println("Final Price     : " + calculateFinalPrice());
+    }
+}
+
+/**
+ * Main class for running the TaxiTicket and TrainTicket program.
  */
 public class MainApp {
     /**
@@ -124,12 +168,24 @@ public class MainApp {
      * @param args command-line arguments
      */
     public static void main(String[] args) {
-        TicketInfo info = new TicketInfo("Andi", "Malang", "Surabaya", 150000);
-        TaxiTicket taxi = new TaxiTicket(info);
+        TicketInfo taxiInfo = new TicketInfo("Andi", "Malang", "Surabaya", 150000);
+        TaxiTicket taxi = new TaxiTicket(taxiInfo);
 
+        TicketInfo trainInfo = new TicketInfo("Furhan", "Jakarta", "Bandung", 120000);
+        TrainTicket train = new TrainTicket(trainInfo);
+
+        // Taxi Ticket Info
         taxi.checkStatus();
         taxi.displayEstimatedDuration();
         taxi.displayRoute();
         taxi.displayInfo();
+
+        System.out.println("---------------------------");
+
+        // Train Ticket Info
+        train.checkStatus();
+        train.displayEstimatedDuration();
+        train.displayRoute();
+        train.displayInfo();
     }
 }
